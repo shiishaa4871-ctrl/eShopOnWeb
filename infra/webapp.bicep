@@ -1,8 +1,10 @@
 param webAppName string // = uniqueString(resourceGroup().id) // unique String gets created from az cli instructions
-param sku string = 'F1' // The SKU of App Service Plan
+param sku string = 'S1' // The SKU of App Service Plan
 param location string = resourceGroup().location
 
-var appServicePlanName = toLower('AppServicePlan-${webAppName}')
+//var appServicePlanName = toLower('AppServicePlan-${webAppName}')
+var appServicePlanName = 'appserviceplan-eshoponweb-webapp63943940'
+
 
 resource appServicePlan 'Microsoft.Web/serverfarms@2022-09-01' = {
   name: appServicePlanName
@@ -12,7 +14,8 @@ resource appServicePlan 'Microsoft.Web/serverfarms@2022-09-01' = {
   }
   sku: {
     name: sku
-    tier: 'Free'
+    tier: 'Standard'
+    capacity: 1
   }
 }
 resource appService 'Microsoft.Web/sites@2022-09-01' = {
